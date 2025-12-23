@@ -1,0 +1,58 @@
+﻿@page "/EditWorker/{Id:int}"
+@using Blazzer.DataAccess
+@using Stot_company.DataAss.Entity
+@using Blazzer.DataAccess.Entity
+
+
+@inject NavigationManager NavigationManager
+<h3>EditWorker</h3>
+<EditForm Model="@worker">
+
+</EditForm>
+@code {
+
+    [Parameter]
+    public int? Id { get; set; }
+    private Worker worker = new Worker();
+    private IEnumerable<CompReturnModel>? compList;
+    protected override async Task OnInitializedAsync()
+    {
+        compList = await GetDepartments();
+        string completeQuery = "query{employerById(id:" + Id + "){employeeId,name,email,age,department{name,departmentId}}}";
+        string qraphQLQueryType = "employerById";
+        var result = await Query.ExceuteQueryAsyn<Worker>(qraphQLQueryType, completeQuery);
+        if (result == null)
+        {
+            NavigationManager.NavigateTo($"EmployeeView");
+        }
+        worker = result!;
+        worker.IdComp = result!.Const_Comp!.IdComp;
+    }
+    private async Task EditButtonClick()
+    {
+        try
+        {
+            string query = "mutation{editEmployee(age:" + worker.Name_Worker + ",depId:" + worker.IdWorker + ",employeeId:" + worker.Last_Name_Worker + ",mail:\"" + worker.Post + "\",name:\"";
+            string graphQLQueryType = "editEmployee";
+            var result = await Mutation.ExceuteMutationAsyn<CreateWorkerReturnModel>(graphQLQueryType, query);
+            NavigationManager.NavigateTo($"EmployeeView");
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+    private async Task<IEnumerable<CompReturnModel>> GetDepartments()
+    {
+        try
+        {
+            string query = "query{allDepartmentOnly{departmentId,name}}";
+            string graphQLQueryType = "allDepartmentOnly";
+            return await Query.ExceuteQueryReturnListAsyn<CompReturnModel>(graphQLQueryType, query);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+}

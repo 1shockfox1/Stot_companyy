@@ -1,0 +1,70 @@
+﻿@page "/Client"
+
+@using BlazorBootstrap
+@using Blazzer.DataAccess
+@using Stot_company.DataAss
+@using Blazzer.DataAccess.Entity
+@using System.ComponentModel.DataAnnotations
+@using System.Drawing;
+@using Stot_company.DataAss.Entity
+
+@inject NavigationManager NavigationManager
+<PageTitle>Клиенты</PageTitle>
+<h3>Список клиентов</h3>
+
+
+@if(AllClient.Count == 0)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <Grid TItem="Client"
+          Class="table table-hover table-bordered table-striped"
+          DataProvider="ClientDataProvider"
+          AllowPaging="true"
+          AllowFiltering="true"
+          AllowSorting="true"
+          AutoHidePaging="true"
+          PageSize="10"
+          PageSizeSelectorVisible="true"
+          PageSizeSelectorItems="@(new int[] { 5,10,20 })"
+          Responsive="true">
+        <GridColumns>
+            <GridColumn TItem="Client" HeaderText="Имя Клиента" PropertyName="Name_Client" SortKeySelector="item => item.Name_Client">
+                @context.Name_Client
+            </GridColumn>
+            <GridColumn TItem="Client" HeaderText="Возраст клиента" PropertyName="Age" SortKeySelector="item => item.Age" TextAlignment="Alignment.Center">
+                @context.Age
+            </GridColumn>
+            <GridColumn TItem="Client" HeaderText="Email клиента" PropertyName="Email" SortKeySelector="item => item.Email">
+                @context.Email
+            </GridColumn>
+            <GridColumn TItem="Client" HeaderText="Id клиента" PropertyName="IdClient" SortKeySelector="item => item.IdClient">
+                @context.IdClient
+            </GridColumn>
+        </GridColumns>
+    </Grid> 
+}
+@code {
+    private List<Client> AllClient = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            string completeQuery = "query{allClientWithOrder{name,age,email,idclient,order{name,idorder}}}";
+            string qraphQLQueryType = "allClientWithOrder";
+            var result = await Query.ExceuteQueryReturnListAsyn<Client>(qraphQLQueryType, completeQuery);
+            AllClient = result;
+        }
+        catch (Exception ex)
+        {
+            throw ex;
+        }
+    }
+    private async Task<GridDataProviderResult<Client>> ClientDataProvider(GridDataProviderRequest<Client> request)
+    {
+        return await Task.FromResult(request.ApplyTo(AllClient));
+    }
+}
