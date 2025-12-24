@@ -12,10 +12,7 @@ namespace Stot_company.DataAss.DAO
             _stotcomp = stotcomp;
         }
 
-        public List<Worker> GetAllClientonly()
-        {
-            return _stotcomp.Workers.ToList();
-        }
+        
 
         public Worker GetConst_CompById(int id)
         {
@@ -24,6 +21,10 @@ namespace Stot_company.DataAss.DAO
             return worker!;
         }
 
+        public List<Worker> AllWorker()
+        {
+            return _stotcomp.Workers.ToList();
+        }
         public async Task<Worker> CreateWorker(Worker worker)
         {
             await _stotcomp.Workers.AddAsync(worker);

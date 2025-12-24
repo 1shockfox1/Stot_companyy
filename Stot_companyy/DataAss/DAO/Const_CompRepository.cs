@@ -17,17 +17,17 @@ namespace Stot_company.DataAss.DAO
             return _stotcomp.Consts.ToList();
         }
 
-        public Const_Comp GetConst_CompById(int id)
-        {
-            var const_comp = _stotcomp.Consts.Include(q =>q.Order).Where(q=>q.IdComp==id).FirstOrDefault();
-            if(const_comp!=null) return const_comp;
-            return const_comp!;
-        }
+        //public Const_Comp GetConst_CompById(int id)
+        //{
+        //    var const_comp = _stotcomp.Consts.Include(q =>q.Order).Where(q=>q.IdComp==id).FirstOrDefault();
+        //    if(const_comp!=null) return const_comp;
+        //    return const_comp!;
+        //}
 
-        public List<Const_Comp> GetAllClientWithOrder()
-        {
-            return _stotcomp.Consts.Include(q => q.Workers).ToList();
-        }
+        //public List<Const_Comp> GetAllClientWithOrder()
+        //{
+        //    return _stotcomp.Consts.Include(q => q.Workers).ToList();
+        //}
 
         public async Task<Const_Comp> CreateConst_Comp(Const_Comp const_Comp)
         {
@@ -36,10 +36,10 @@ namespace Stot_company.DataAss.DAO
             return const_Comp;
         }
 
-        public List<Const_Comp> AllConst_CompandAllWorker()
-        {
-            return _stotcomp.Consts.Include(_ =>_.Workers).ToList();
-        }
+        //public List<Const_Comp> AllConst_CompandAllWorker()
+        //{
+        //    return _stotcomp.Consts.Include(_ =>_.Workers).ToList();
+        //}
 
         public decimal AllWorkSum()
         {

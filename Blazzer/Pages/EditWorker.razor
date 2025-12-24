@@ -6,8 +6,28 @@
 
 @inject NavigationManager NavigationManager
 <h3>EditWorker</h3>
-<EditForm Model="@worker">
-
+<EditForm Model="@worker" OnInvalidSubmit="@EditButtonClick">
+    <DataAnnotationsValidator />
+        <ValidationSummary />
+        <div class="form-group">
+            Имя:<InputText id="name" @bind-Value="worker.Name_Worker"
+            class="form-control"
+            />
+        </div>
+    <div class="form-group">
+        Фамилия:<InputText id="last_name" @bind-Value="worker.Last_Name_Worker"
+                       class="form-control" />
+    </div>
+    <div class="form-group">
+        Должность:<InputText id="post" @bind-Value="worker.Post"
+                       class="form-control" />
+    </div>
+    @foreach (var compt in compList!)
+    {
+        <option value="@compt.IdComp"> @compt.Name</option>
+    }
+    <button type="submit" class="btn btn-success"> Сохранить </button>
+    <a href="/WorkerView"> Назад </a>
 </EditForm>
 @code {
 
@@ -26,7 +46,7 @@
             NavigationManager.NavigateTo($"EmployeeView");
         }
         worker = result!;
-        worker.IdComp = result!.Const_Comp!.IdComp;
+       
     }
     private async Task EditButtonClick()
     {

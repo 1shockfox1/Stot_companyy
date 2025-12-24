@@ -23,11 +23,10 @@ namespace Stot_company.DataAss.Entity
         public int Price { get; set; }
 
         public int IdClient { get; set; }
-        public Client? Client { get; set; }
+        public Client Client { get; set; }
+        public int IdComp { get; set; }
+        public Const_Comp Companies { get; set; }
 
-        public ICollection<Const_Comp>? Const_Comps { get; set; }
-
-        
 
     }
 }

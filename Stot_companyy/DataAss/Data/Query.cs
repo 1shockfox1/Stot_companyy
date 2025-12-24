@@ -8,10 +8,11 @@ namespace Stot_company.DataAss.Data
     public class Query
     {
         public List<Client> AllEmployeeOnly([Service] ClientRepositiry clientRepositiry) => clientRepositiry.GetAllClientonly();
-        public List<Order> AllOrderByClientId([Service] OrderRepository orderRepository, [Service] ITopicEventSender eventSender, int id) => orderRepository.GetOrderByClientId(id);
+      //  public List<Order> AllOrderByClientId([Service] OrderRepository orderRepository, [Service] ITopicEventSender eventSender, int id) => orderRepository.GetOrderByClientId(id);
 
+        public List<Worker> AllWorker([Service] WorkerRepository workerrepository) =>workerrepository.AllWorker();
 
-        public List<Const_Comp> AllConst_CompandAllWorker([Service] Const_CompRepository const_CompRepository) => const_CompRepository.AllConst_CompandAllWorker();
+      //  public List<Const_Comp> AllConst_CompandAllWorker([Service] Const_CompRepository const_CompRepository) => const_CompRepository.AllConst_CompandAllWorker();
 
         public List<Order> AllOrderByComp([Service] OrderRepository orderRepository, string start, string end) => orderRepository.GetAllOrdersDefiniteConst_Comp(start, end);
 

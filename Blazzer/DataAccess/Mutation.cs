@@ -12,7 +12,7 @@ namespace Blazzer.DataAccess
         private static GraphQLHttpClient? graphQLHttpClient;
         static Mutation()
         {
-            var uri = new Uri("https://localhost:7135/graphql/");
+            var uri = new Uri("https://localhost:7135/graphQL/");
             var graphQLOptions = new GraphQLHttpClientOptions
             {
                 EndPoint = uri,
@@ -42,7 +42,7 @@ namespace Blazzer.DataAccess
             }
             catch (Exception ex)
             {
-                throw;
+                throw ex;
             }
         }
     }

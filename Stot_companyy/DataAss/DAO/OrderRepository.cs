@@ -18,17 +18,17 @@ namespace Stot_company.DataAss.DAO
 
         }
 
-        public List<Order> GetOrderByClientId(int id)
-        {
-            var order = _stotcomp.Orders.Include(q =>q.Client).Where(q=>q.IdClient==id).ToList();
-            if(order != null) return order;
-            return order!;
-        }
+        //public List<Order> GetOrderByClientId(int id)
+        //{
+            //var order = _stotcomp.Orders.Include(q =>q.Client).Where(q=>q.IdClient==id).ToList();
+            //if(order != null) return order;
+            //return order!;
+        //}
 
-        public List<Order> GetAllClientWithOrder()
-        {
-            return _stotcomp.Orders.Include(q => q.Const_Comps).ToList();
-        }
+        //public List<Order> GetAllClientWithOrder()
+        //{
+        //    return _stotcomp.Orders.Include(q => q.Con.ToList();
+        //}
 
         public async Task<Order> CreateOrder(Order order)
         {

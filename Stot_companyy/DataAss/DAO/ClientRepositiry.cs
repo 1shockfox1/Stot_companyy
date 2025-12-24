@@ -17,17 +17,17 @@ namespace Stot_company.DataAss.DAO
             return _stotcomp.Clients.ToList();
         }
 
-        public List<Client> GetAllClientWithOrder()
-        {
-            return _stotcomp.Clients.Include(q => q.Orders).ToList();
-        }
+        //public List<Client> GetAllClientWithOrder()
+        //{
+        //    return _stotcomp.Clients.Include(q => q.Orders).ToList();
+        //}
 
-        public Client GetClientById(int id)
-        {
-            var client = _stotcomp.Clients.Include(q=>q.Orders).Where(q=>q.IdClient==id).FirstOrDefault();
-            if (client != null) return client;
-            return null!;
-        }
+        //public Client GetClientById(int id)
+        //{
+        //    var client = _stotcomp.Clients.Include(q=>q.Orders).Where(q=>q.IdClient==id).FirstOrDefault();
+        //    if (client != null) return client;
+        //    return null!;
+        //}
 
         public async Task<Client> CreateClient(Client client)
         {
@@ -46,21 +46,21 @@ namespace Stot_company.DataAss.DAO
             return _stotcomp.Clients.Include(q => q.ArrearsClient).ToList();
         }
 
-        public async Task<Client> EditClient(Client client)
-        {
-            var clientToUpdate = GetClientById(client.IdClient);
-            if (clientToUpdate == null) return null!;
-            clientToUpdate.Name_Client = client.Name_Client;
-            clientToUpdate.Last_name_Client = client.Last_name_Client;
-            clientToUpdate.Email = client.Email;
-            clientToUpdate.Age = client.Age;
-            clientToUpdate.ArrearsClient = client.ArrearsClient;
-            clientToUpdate.Passport = client.Passport;
-            clientToUpdate.Sex = client.Sex;
-            clientToUpdate.Payment = client.Payment;
-            await _stotcomp.SaveChangesAsync();
-            return clientToUpdate;
-        }
+        //public async Task<Client> EditClient(Client client)
+        //{
+        //    var clientToUpdate = GetClientById(client.IdClient);
+        //    if (clientToUpdate == null) return null!;
+        //    clientToUpdate.Name_Client = client.Name_Client;
+        //    clientToUpdate.Last_name_Client = client.Last_name_Client;
+        //    clientToUpdate.Email = client.Email;
+        //    clientToUpdate.Age = client.Age;
+        //    clientToUpdate.ArrearsClient = client.ArrearsClient;
+        //    clientToUpdate.Passport = client.Passport;
+        //    clientToUpdate.Sex = client.Sex;
+        //    clientToUpdate.Payment = client.Payment;
+        //    await _stotcomp.SaveChangesAsync();
+        //    return clientToUpdate;
+        //}
         public async Task<Client> DeleteClient(int id)
         {
             var client = await _stotcomp.Clients.FindAsync(id);

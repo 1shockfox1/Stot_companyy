@@ -21,7 +21,7 @@ namespace Stot_company.DataAss.Entity
 
         public int IdComp {  get; set; }
 
-        public Const_Comp? Const_Comp { get; set; }
+        public Const_Comp? Company { get; set; }
 
         
     }

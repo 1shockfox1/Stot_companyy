@@ -21,16 +21,7 @@ namespace Stot_company.DataAss.Entity
         [Required]
         public string? Location { get; set; }
 
-        [Required]
-        public int Quantity_Worker { get; set; }
-
-        public int IdOrder { get; set; }
-        
-        public Order? Order { get; set; }
-
         public ICollection<Worker>? Workers { get; set; }
-
-
         
     }
 }

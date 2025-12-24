@@ -40,7 +40,7 @@ namespace Stot_company.DataAss.Data
                 Name_Order = name_Order,
                 Price = price,
                 Date_Order = dataOrder,
-                IdClient = ClnId
+       //         IdClient = ClnId
             };
             var createOrd = await orderRepository.CreateOrder(ord);
             return createOrd;
@@ -53,30 +53,30 @@ namespace Stot_company.DataAss.Data
                 Name_Order = name_Order,
                 Price = price,
                 Date_Order = dataOrder,
-                Client = new Client { Name_Client = clnName}
+             //   Client = new Client { Name_Client = clnName}
             };
             var createOrd = await orderRepository.CreateOrder(ord);
             return createOrd;
         }
 
-        public async Task<Client> EditClient([Service] ClientRepositiry clientRepositiry, [Service] ITopicEventSender eventSender, string depName, string lastName, DateTime dateTime, string email, decimal payment, int age, int passport, string sex, int id)
-        {
-            Client client = new Client
-            {
-                Name_Client = depName,
-                Last_name_Client = lastName,
-                Email = email,
-                Age = age,
-                Passport = passport,
-                Sex = sex,
-                ArrearsClient = dateTime,
-                Payment = payment,
-                IdClient = id
+        //public async Task<Client> EditClient([Service] ClientRepositiry clientRepositiry, [Service] ITopicEventSender eventSender, string depName, string lastName, DateTime dateTime, string email, decimal payment, int age, int passport, string sex, int id)
+        //{
+        //    Client client = new Client
+        //    {
+        //        Name_Client = depName,
+        //        Last_name_Client = lastName,
+        //        Email = email,
+        //        Age = age,
+        //        Passport = passport,
+        //        Sex = sex,
+        //        ArrearsClient = dateTime,
+        //        Payment = payment,
+        //        IdClient = id
 
-            };
-            var edit = await clientRepositiry.EditClient(client);
-            return edit;
-        }
+        //    };
+        //    var edit = await clientRepositiry.EditClient(client);
+        //    return edit;
+        //}
 
         public async Task<Client> DeleteClient([Service] ClientRepositiry clientRepositiry, [Service] ITopicEventSender eventSender, int id)
         {
@@ -91,7 +91,7 @@ namespace Stot_company.DataAss.Data
                 Name_Order = name_Order,
                 Price = price,
                 Date_Order = dataOrder,
-                IdClient = ClnId
+    //            IdClient = ClnId
             };
             var createDep = await orderRepository.CreateOrder(dep);
             await eventSender.SendAsync("OrderCreated", createDep);
@@ -105,9 +105,9 @@ namespace Stot_company.DataAss.Data
                 IdComp = id,
                Name_Comp = name_Const,
                Location = location,
-               Quantity_Worker = quantity_Worker,
+         //      Quantity_Worker = quantity_Worker,
                Work_Price = wk_price,
-               IdOrder = ordId
+         //      IdOrder = ordId
             };
             var createOrd = await const_CompRepository.CreateConst_Comp(cnst);
             return createOrd;
@@ -119,9 +119,9 @@ namespace Stot_company.DataAss.Data
                 IdComp = id,
                 Name_Comp = name_Const,
                 Location = location,
-                Quantity_Worker = quantity_Worker,
+           //     Quantity_Worker = quantity_Worker,
                 Work_Price = wk_price,
-                Order = new Order { IdOrder = ordName }
+         //       Order = new Order { IdOrder = ordName }
             };
             var createOrd = await const_CompRepository.CreateConst_Comp(cnst);
             return createOrd;
@@ -133,9 +133,9 @@ namespace Stot_company.DataAss.Data
                 IdComp = id,
                 Name_Comp = name_Const,
                 Location = location,
-                Quantity_Worker = quantity_Worker,
+             //   Quantity_Worker = quantity_Worker,
                 Work_Price = wk_price,
-                IdOrder = ordId
+       //         IdOrder = ordId
             };
             var createDep = await const_CompRepository.CreateConst_Comp(dep);
             await eventSender.SendAsync("Const_CompCreated", createDep);
